@@ -41,9 +41,9 @@ namespace HereticMod
 
             RecalculateStatsAPI.GetStatCoefficients += (sender, args) =>
             {
-                if (sender.inventory && sender.inventory.GetItemCount(HereticItem.HereticStatBonusItem) > 0)
+                if (sender.inventory && sender.inventory.GetItemCountEffective(HereticItem.HereticStatBonusItem) > 0)
                 {
-                    bool shieldOnly = sender.HasBuff(RoR2Content.Buffs.AffixLunar) || sender.inventory.GetItemCount(RoR2Content.Items.ShieldOnly) > 0;
+                    bool shieldOnly = sender.HasBuff(RoR2Content.Buffs.AffixLunar) || sender.inventory.GetItemCountEffective(RoR2Content.Items.ShieldOnly) > 0;
                     float adjustedLevel = sender.level - 1f;
                     if (!shieldOnly)
                     {
@@ -67,9 +67,9 @@ namespace HereticMod
                     c.Emit(OpCodes.Ldarg_0);
                     c.EmitDelegate<Func<float, HealthComponent, float>>((regenAccumulator, self) =>
                     {
-                        if (self.body.inventory && self.body.inventory.GetItemCount(HereticItem.HereticStatBonusItem) > 0)
+                        if (self.body.inventory && self.body.inventory.GetItemCountEffective(HereticItem.HereticStatBonusItem) > 0)
                         {
-                            bool shieldOnly = self.body.HasBuff(RoR2Content.Buffs.AffixLunar) || self.body.inventory.GetItemCount(RoR2Content.Items.ShieldOnly) > 0;
+                            bool shieldOnly = self.body.HasBuff(RoR2Content.Buffs.AffixLunar) || self.body.inventory.GetItemCountEffective(RoR2Content.Items.ShieldOnly) > 0;
                             if (!shieldOnly)
                             {
                                 float regen = Time.fixedDeltaTime * (6f + 1.2f * (self.body.level - 1f));
@@ -100,11 +100,11 @@ namespace HereticMod
 
             if (NetworkServer.active
                 && self.inventory
-                && self.inventory.GetItemCount(RoR2Content.Items.LunarPrimaryReplacement.itemIndex) > 0
-                && self.inventory.GetItemCount(RoR2Content.Items.LunarSecondaryReplacement.itemIndex) > 0
-                && self.inventory.GetItemCount(RoR2Content.Items.LunarSpecialReplacement.itemIndex) > 0
-                && self.inventory.GetItemCount(RoR2Content.Items.LunarUtilityReplacement.itemIndex) > 0
-                && self.inventory.GetItemCount(HereticItem.HereticStatBonusItem) <= 0)
+                && self.inventory.GetItemCountEffective(RoR2Content.Items.LunarPrimaryReplacement.itemIndex) > 0
+                && self.inventory.GetItemCountEffective(RoR2Content.Items.LunarSecondaryReplacement.itemIndex) > 0
+                && self.inventory.GetItemCountEffective(RoR2Content.Items.LunarSpecialReplacement.itemIndex) > 0
+                && self.inventory.GetItemCountEffective(RoR2Content.Items.LunarUtilityReplacement.itemIndex) > 0
+                && self.inventory.GetItemCountEffective(HereticItem.HereticStatBonusItem) <= 0)
             {
                 self.inventory.GiveItem(HereticItem.HereticStatBonusItem);
 

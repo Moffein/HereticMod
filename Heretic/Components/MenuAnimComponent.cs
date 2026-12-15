@@ -14,10 +14,11 @@ namespace HereticMod.Components
                 base.StartCoroutine(this.SelectAnim());
             }
         }*/
-
         public void Play()
         {
             Animator animator = base.gameObject.GetComponent<Animator>();
+            animator.SetFloat("aimPitchCycle", 0.5f);
+            animator.SetFloat("aimYawCycle", 0.5f);
             EffectManager.SimpleEffect(SpawnState.effectPrefab, base.gameObject.transform.position, Quaternion.identity, false);
             PlayAnimation("Body", "Spawn", "Spawn.playbackRate", SpawnState.duration, animator);
         }
