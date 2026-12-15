@@ -18,7 +18,7 @@ namespace HereticMod
     [BepInDependency(R2API.PrefabAPI.PluginGUID)]
     [BepInDependency(R2API.LoadoutAPI.PluginGUID)]
     [BepInDependency("com.rune580.riskofoptions", BepInDependency.DependencyFlags.SoftDependency)]
-    [BepInPlugin("com.Moffein.Heretic", "Heretic", "1.2.11")]
+    [BepInPlugin("com.Moffein.Heretic", "Heretic", "1.2.12")]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.EveryoneNeedSameModVersion)]
     public class HereticPlugin : BaseUnityPlugin
     {
@@ -105,6 +105,9 @@ namespace HereticMod
             HereticDisplayPrefab.transform.localScale *= 0.6f;
             HereticSurvivorDef.displayPrefab = HereticDisplayPrefab;
             HereticDisplayPrefab.AddComponent<MenuAnimComponent>();
+
+            var aimAnim = HereticDisplayPrefab.GetComponent<AimAnimator>();
+            if (aimAnim) Destroy(aimAnim);
 
             HereticSurvivorDef.desiredSortPosition = sortPosition;
 
